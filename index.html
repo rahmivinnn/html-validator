@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Validator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #000;
+            background-color: #fff;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        header {
+            background: #000;
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        header p {
+            font-size: 16px;
+            color: #ccc;
+        }
+        
+        main {
+            padding: 30px;
+        }
+        
+        .input-section {
+            margin-bottom: 30px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #000;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: vertical;
+            min-height: 200px;
+            background: #fff;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #000;
+        }
+        
+        button {
+            background: #000;
+            color: #fff;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 16px;
+            width: 100%;
+        }
+        
+        button:hover {
+            background: #333;
+        }
+        
+        button:active {
+            background: #000;
+        }
+        
+        .results-section h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #000;
+        }
+        
+        #validation-status {
+            padding: 16px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            color: #666;
+        }
+        
+        .status-validating {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+        }
+        
+        .status-error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .error-item {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 12px;
+            color: #721c24;
+        }
+        
+        .error-item .error-type {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .error-item .error-message {
+            margin-bottom: 4px;
+        }
+        
+        .error-item .error-line {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 12px;
+            background: #fff;
+            padding: 4px 8px;
+            border-radius: 2px;
+            margin-top: 4px;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 16px;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        footer {
+            background: #f5f5f5;
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            header h1 {
+                font-size: 24px;
+            }
+            
+            main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HTML Validator</h1>
+            <p>Validate HTML syntax and compliance</p>
+        </header>
+        
+        <main>
+            <div class="input-section">
+                <label for="html-input">HTML Code</label>
+                <textarea id="html-input" placeholder="Enter your HTML code here..." rows="10"></textarea>
+                <button id="validate-btn">Validate HTML</button>
+            </div>
+            
+            <div class="results-section">
+                <h2>Validation Results</h2>
+                <div id="validation-status" class="status-pending">
+                    <span class="status-icon"></span>
+                    <span class="status-text">Ready to validate</span>
+                </div>
+                <div id="error-list" class="error-list"></div>
+                <div id="success-message" class="success-message" style="display: none;">
+                    No errors found. HTML is valid.
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>HTML Validator - Syntax and compliance checker</p>
+        </footer>
+    </div>
+    
+    <script src="validator.js"></script>
+</body>
+</html>

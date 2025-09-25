@@ -1,0 +1,9 @@
+﻿# HTML Validator - Git Ignore
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+.vscode/
+.idea/
+*.tmp
+*.temp

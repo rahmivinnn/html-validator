@@ -1,0 +1,27 @@
+﻿{
+  "name": "html-validator",
+  "version": "1.0.0",
+  "description": "A client-side HTML validator that checks for syntax errors and HTML5 compliance",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": [
+    "html",
+    "validator",
+    "syntax",
+    "compliance",
+    "html5"
+  ],
+  "author": "HTML Validator",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/html-validator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/html-validator/issues"
+  },
+  "homepage": "https://github.com/username/html-validator#readme"
+}
